@@ -1,0 +1,9 @@
+{
+  "appId": "com.gyeomsagyeomsarun.hellopicnic",
+  "appName": "헬로피크닉",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

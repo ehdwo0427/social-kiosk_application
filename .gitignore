@@ -1,0 +1,14 @@
+node_modules/
+**/node_modules/
+.env
+.env.local
+.env.*.local
+**/.env
+!**/.env.example
+dist/
+**/dist/
+app/android/
+app/ios/
+*.keystore
+*.log
+.DS_Store

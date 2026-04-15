@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>헬로피크닉 — Social Kiosk</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header>
+    <h1>헬로피크닉</h1>
+    <span id="status" class="status hidden"></span>
+  </header>
+
+  <main>
+    <!-- 로비: 태블릿 선택 -->
+    <section id="lobby" class="view">
+      <div class="lobby-content">
+        <div class="lobby-icon">&#127800;</div>
+        <h2>환영합니다!</h2>
+        <p class="lobby-desc">즐거운 피크닉 데이트의 시작!<br>이 태블릿의 번호를 선택해주세요</p>
+        <div id="tablet-list" class="tablet-list"></div>
+      </div>
+    </section>
+
+    <!-- 안내 페이지 -->
+    <section id="guide-view" class="view hidden">
+      <div class="guide-content">
+        <div id="guide-color-badge" class="guide-color-badge"></div>
+
+        <div class="guide-card">
+          <h3>&#128161; 자리 이동 방법</h3>
+          <p>남성분들이 다음 색깔 돗자리로 이동해요.<br>태블릿 화면에 어디로 가야 하는지 크게 표시돼요.</p>
+        </div>
+
+        <div class="guide-card">
+          <h3>&#9200; 진행 안내</h3>
+          <ul>
+            <li>시작하면 <strong>40분 타이머</strong>가 작동해요.</li>
+            <li>시간이 다 되면 알림과 함께 자리이동이 안내돼요.</li>
+            <li>준비된 게임이 끝나면 프리토킹 시간이에요!</li>
+            <li>편하게 대화하며 서로를 알아가세요.</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3>&#128203; 진행 순서</h3>
+          <div id="pipeline-preview" class="pipeline-preview"></div>
+        </div>
+
+        <div class="guide-buttons">
+          <button id="guide-start-btn" class="btn-start">시작하기</button>
+          <button id="guide-back-btn" class="btn-back">태블릿 다시 선택</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 세션 진행 -->
+    <section id="session-view" class="view hidden">
+      <!-- 상단: 전체 타이머 + 진행 바 -->
+      <div class="top-bar">
+        <div class="total-timer-wrap">
+          <span class="timer-label">전체 남은 시간</span>
+          <span id="total-timer" class="total-timer">40:00</span>
+        </div>
+        <div id="pipeline-steps" class="pipeline-steps"></div>
+      </div>
+
+      <!-- 현재 단계 -->
+      <div class="stage-header">
+        <h2 id="stage-name"></h2>
+        <span id="stage-timer" class="stage-timer">00:00</span>
+      </div>
+
+      <!-- 미션 카드 -->
+      <div id="mission-card" class="mission-card">
+        <div class="mission-counter" id="mission-counter"></div>
+        <h3 id="mission-title"></h3>
+        <p id="mission-desc"></p>
+      </div>
+
+      <!-- 프리토킹 안내 (미션 소진 시) -->
+      <div id="free-talk" class="free-talk-card hidden">
+        <div class="free-talk-icon">&#128172;</div>
+        <h3>프리토킹 타임!</h3>
+        <p>준비된 미션이 모두 끝났어요.<br>남은 시간 동안 자유롭게 대화를 나눠보세요!</p>
+        <div class="free-talk-topics">
+          <span class="topic-chip">취미</span>
+          <span class="topic-chip">여행</span>
+          <span class="topic-chip">음식</span>
+          <span class="topic-chip">꿈</span>
+          <span class="topic-chip">일상</span>
+        </div>
+      </div>
+
+      <div class="session-buttons">
+        <button id="next-mission" class="btn-next">다음 미션</button>
+      </div>
+    </section>
+
+    <!-- 자리 이동 안내 -->
+    <section id="move-view" class="view hidden">
+      <div class="move-content">
+        <div class="move-alert">&#128227;</div>
+        <h2>자리 이동 시간!</h2>
+        <p class="move-subtitle">남성분은 다음 돗자리로 이동해주세요</p>
+        <div id="move-target" class="move-target">
+          <div class="move-arrow">&#10140;</div>
+          <div id="move-color-circle" class="move-color-circle"></div>
+          <span id="move-label" class="move-label"></span>
+        </div>
+        <p class="move-hint">여성분은 그대로 자리에서 기다려주세요</p>
+        <button id="move-done-btn" class="btn-start">이동 완료! 다음 시작</button>
+      </div>
+    </section>
+
+    <!-- 완료 -->
+    <section id="done-view" class="view hidden">
+      <div class="done-content">
+        <div class="done-icon">&#127800;</div>
+        <h2>오늘의 피크닉이 끝났어요!</h2>
+        <p class="done-msg">즐거운 시간이었길 바랍니다.<br>좋은 인연이 되길 응원해요!</p>
+        <div class="done-heart">&#10084;&#65039;</div>
+        <button id="restart-btn" class="btn-start">처음으로</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
